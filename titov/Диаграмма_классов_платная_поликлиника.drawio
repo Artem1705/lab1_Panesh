@@ -1,0 +1,88 @@
+<mxfile host="app.diagrams.net" modified="2026-11-30T02:00:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="clinic-class-diagram" name="Диаграмма классов — Платная поликлиника">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="980" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="patientShort" value="" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="380" y="40" width="520" height="390" as="geometry"/>
+        </mxCell>
+        <mxCell id="ps-title" value="&lt;b&gt;PatientShort&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=14;" vertex="1" parent="patientShort">
+          <mxGeometry y="0" width="520" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="ps-fields" value="&lt;u&gt;- NAME_REGEX : String&lt;/u&gt;&lt;br&gt;&lt;u&gt;- INITIALS_REGEX : String&lt;/u&gt;&lt;br&gt;- id : Long&lt;br&gt;- lastName : String&lt;br&gt;- initials : String" style="text;html=1;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=12;" vertex="1" parent="patientShort">
+          <mxGeometry y="30" width="520" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="ps-sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=-1;spacingRight=-1;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#6c8ebf;" vertex="1" parent="patientShort">
+          <mxGeometry y="126" width="520" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="ps-methods" value="&lt;u&gt;+ validateId(id : Long) : Long&lt;/u&gt;&lt;br&gt;&lt;u&gt;+ validateName(value : String, fieldName : String, required : boolean) : String&lt;/u&gt;&lt;br&gt;&lt;u&gt;+ validateInitials(initials : String) : String&lt;/u&gt;&lt;br&gt;&lt;u&gt;+ buildInitials(firstName : String, middleName : String) : String&lt;/u&gt;&lt;br&gt;+ PatientShort(id : Long, lastName : String, initials : String)&lt;br&gt;+ PatientShort(other : PatientShort)&lt;br&gt;+ getId() : Long&lt;br&gt;+ setId(id : Long) : void&lt;br&gt;+ getLastName() : String&lt;br&gt;+ setLastName(lastName : String) : void&lt;br&gt;+ getInitials() : String&lt;br&gt;# setInitials(initials : String) : void&lt;br&gt;+ getShortName() : String&lt;br&gt;+ toShortString() : String&lt;br&gt;+ printShort() : void&lt;br&gt;+ toString() : String&lt;br&gt;+ equals(obj : Object) : boolean&lt;br&gt;+ hashCode() : int" style="text;html=1;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=12;" vertex="1" parent="patientShort">
+          <mxGeometry y="134" width="520" height="256" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="patient" value="" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="340" y="500" width="600" height="440" as="geometry"/>
+        </mxCell>
+        <mxCell id="p-title" value="&lt;b&gt;Patient&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=14;" vertex="1" parent="patient">
+          <mxGeometry y="0" width="600" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="p-fields" value="&lt;u&gt;- MIN_BIRTH_YEAR : int = 1900&lt;/u&gt;&lt;br&gt;&lt;u&gt;- OBJECT_MAPPER : ObjectMapper&lt;/u&gt;&lt;br&gt;- firstName : String&lt;br&gt;- middleName : String&lt;br&gt;- birthYear : int" style="text;html=1;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=12;" vertex="1" parent="patient">
+          <mxGeometry y="30" width="600" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="p-sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=-1;spacingRight=-1;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#82b366;" vertex="1" parent="patient">
+          <mxGeometry y="126" width="600" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="p-methods" value="&lt;u&gt;+ validateBirthYear(birthYear : int) : int&lt;/u&gt;&lt;br&gt;+ Patient(id : Long, lastName : String, firstName : String, middleName : String, birthYear : int)&lt;br&gt;+ Patient(id : Long, lastName : String, firstName : String, birthYear : int)&lt;br&gt;+ Patient(data : String)&lt;br&gt;+ Patient(data : String, format : InputFormat)&lt;br&gt;+ Patient(jsonNode : JsonNode)&lt;br&gt;+ Patient(fields : Map&amp;lt;String, ?&amp;gt;)&lt;br&gt;- Patient(fields : ParsedFields)&lt;br&gt;&lt;u&gt;- parseAuto(data : String) : ParsedFields&lt;/u&gt;&lt;br&gt;&lt;u&gt;- parseByFormat(data : String, format : InputFormat) : ParsedFields&lt;/u&gt;&lt;br&gt;&lt;u&gt;- parseDelimited(data : String) : ParsedFields&lt;/u&gt;&lt;br&gt;&lt;u&gt;- parseJsonString(json : String) : ParsedFields&lt;/u&gt;&lt;br&gt;&lt;u&gt;- parseJsonNode(node : JsonNode) : ParsedFields&lt;/u&gt;&lt;br&gt;&lt;u&gt;- parseMap(fields : Map&amp;lt;String, ?&amp;gt;) : ParsedFields&lt;/u&gt;&lt;br&gt;+ getFirstName() : String&lt;br&gt;+ setFirstName(firstName : String) : void&lt;br&gt;+ getMiddleName() : String&lt;br&gt;+ setMiddleName(middleName : String) : void&lt;br&gt;+ getBirthYear() : int&lt;br&gt;+ setBirthYear(birthYear : int) : void&lt;br&gt;+ printFull() : void&lt;br&gt;+ toString() : String&lt;br&gt;+ equals(obj : Object) : boolean&lt;br&gt;+ hashCode() : int" style="text;html=1;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=12;" vertex="1" parent="patient">
+          <mxGeometry y="134" width="600" height="306" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="inputFormat" value="" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="560" width="220" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="if-title" value="&amp;lt;&amp;lt;enumeration&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;InputFormat&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=13;" vertex="1" parent="inputFormat">
+          <mxGeometry y="0" width="220" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="if-values" value="DELIMITED&lt;br&gt;JSON" style="text;html=1;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;fontSize=12;" vertex="1" parent="inputFormat">
+          <mxGeometry y="42" width="220" height="58" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="parsedFields" value="" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="720" width="240" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="pf-title" value="&amp;lt;&amp;lt;record&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Patient.ParsedFields&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=12;" vertex="1" parent="parsedFields">
+          <mxGeometry y="0" width="240" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="pf-fields" value="- id : Long&lt;br&gt;- lastName : String&lt;br&gt;- firstName : String&lt;br&gt;- middleName : String&lt;br&gt;- birthYear : int" style="text;html=1;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;fontSize=12;" vertex="1" parent="parsedFields">
+          <mxGeometry y="42" width="240" height="108" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="mainClass" value="" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="40" y="340" width="230" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="m-title" value="&lt;b&gt;Main&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=14;" vertex="1" parent="mainClass">
+          <mxGeometry y="0" width="230" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="m-methods" value="&lt;u&gt;+ main(args : String[]) : void&lt;/u&gt;" style="text;html=1;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=10;spacingTop=12;fontSize=12;" vertex="1" parent="mainClass">
+          <mxGeometry y="30" width="230" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="inherit" value="" style="endArrow=block;endFill=0;endSize=14;html=1;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="patient" target="patientShort">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="use-format" value="&amp;lt;&amp;lt;use&amp;gt;&amp;gt;" style="endArrow=open;dashed=1;html=1;strokeWidth=1.5;edgeStyle=orthogonalEdgeStyle;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="patient" target="inputFormat">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="nest-parsed" value="" style="endArrow=none;startArrow=oval;startFill=0;endFill=0;html=1;strokeWidth=1.5;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="patient" target="parsedFields">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="main-p" value="&amp;lt;&amp;lt;use&amp;gt;&amp;gt;" style="endArrow=open;dashed=1;html=1;strokeWidth=1.5;edgeStyle=orthogonalEdgeStyle;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="mainClass" target="patient">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="main-ps" value="&amp;lt;&amp;lt;use&amp;gt;&amp;gt;" style="endArrow=open;dashed=1;html=1;strokeWidth=1.5;edgeStyle=orthogonalEdgeStyle;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="mainClass" target="patientShort">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
